@@ -1,0 +1,9 @@
+{
+  "name": "webart-digital-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static dev server for webart_digital website",
+  "scripts": {
+    "dev": "node server.js"
+  }
+}

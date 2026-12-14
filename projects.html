@@ -1,0 +1,371 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | webart_digital</title>
+<link rel="icon" href="logo.png" type="image/png">
+<meta name="description" content="Explore Webart Digital's website development, e-commerce, SEO, and performance marketing projects.">
+<meta name="theme-color" content="#1B5E43">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo" aria-label="webart_digital home"><img src="logo.png" alt="webart_digital logo"></a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <nav class="menu" id="menu">
+      <a href="index.html#services">Services</a>
+      <a href="projects.html">Projects</a>
+      <a href="index.html#process">How it works</a>
+      <a href="index.html#industries">Industries</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="index.html#contact" class="btn">Get a free quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="proj-hero">
+    <div class="wrap proj-hero-row">
+      <div>
+        <span class="eyebrow">Portfolio &amp; Case Studies</span>
+        <h1>Our Projects</h1>
+        <p>Explore websites, online stores, SEO systems, and performance ad campaigns delivered by Webart Digital.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button type="button" class="btn" id="toggleAddProj">+ Add Project</button>
+        <a href="index.html#contact" class="btn ghost">Start Your Project</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="proj-add-panel" id="addProjPanel">
+        <h3>Add a Project</h3>
+        <p class="lead">Add your project card below to preview it directly on this page (saved in your browser).</p>
+        <form class="app-form" id="addProjForm">
+          <div class="app-grid">
+            <div class="app-field">
+              <label for="projTitle">Project Name</label>
+              <input id="projTitle" type="text" placeholder="e.g. Aura Skin Care Store" required>
+            </div>
+            <div class="app-field">
+              <label for="projCat">Category</label>
+              <select id="projCat">
+                <option value="Websites">Websites</option>
+                <option value="E-Commerce">E-Commerce</option>
+                <option value="SEO & Growth">SEO &amp; Growth</option>
+                <option value="Performance Ads">Performance Ads</option>
+                <option value="Branding & Video">Branding &amp; Video</option>
+              </select>
+            </div>
+            <div class="app-field">
+              <label for="projClient">Industry / Client</label>
+              <input id="projClient" type="text" placeholder="e.g. D2C Skincare Brand" required>
+            </div>
+            <div class="app-field">
+              <label for="projMetric">Key Result</label>
+              <input id="projMetric" type="text" placeholder="e.g. +140% Enquiries" required>
+            </div>
+            <div class="app-field">
+              <label for="projUrl">Project URL (Optional)</label>
+              <input id="projUrl" type="url" placeholder="https://example.com">
+            </div>
+          </div>
+          <div class="app-field">
+            <label for="projDesc">Short Description</label>
+            <textarea id="projDesc" rows="3" placeholder="What we built, challenges solved, and tools used..." required></textarea>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button type="submit" class="btn">Save Project Card</button>
+            <button type="button" class="btn ghost" id="cancelAddProj">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="proj-filters" id="projFilters" role="tablist" aria-label="Filter projects by category"></div>
+      <div class="proj-grid" id="projGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-banner">
+      <div>
+        <h3>Join Webart Digital Weekly.</h3>
+        <p>Practical tips on websites, SEO, ads &amp; digital growth, from our team to your inbox.</p>
+      </div>
+      <div class="f-sub-wrap">
+        <form class="f-sub-form" id="newsletterForm">
+          <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="f-sub-msg" id="newsletterMsg">Thanks for subscribing! We'll keep you updated.</p>
+      </div>
+    </div>
+
+    <div class="f-cols">
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="index.html#services">Website Development</a></li>
+          <li><a href="index.html#services">SEO Optimization</a></li>
+          <li><a href="index.html#services">Performance Ads</a></li>
+          <li><a href="index.html#services">Social Media</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="index.html#services">Video &amp; Reels</a></li>
+          <li><a href="index.html#services">Graphic Design</a></li>
+          <li><a href="index.html#services">Content Writing</a></li>
+          <li><a href="index.html#services">GA4 &amp; Analytics</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Process</h4>
+        <ul>
+          <li><a href="process.html?step=discover">Discover</a></li>
+          <li><a href="process.html?step=plan">Plan &amp; Proposal</a></li>
+          <li><a href="process.html?step=create">Create &amp; Review</a></li>
+          <li><a href="process.html?step=optimise">Launch &amp; Optimise</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Industries</h4>
+        <ul>
+          <li><a href="index.html#industries">E-commerce &amp; Fashion</a></li>
+          <li><a href="index.html#industries">Healthcare &amp; Clinics</a></li>
+          <li><a href="index.html#industries">Real Estate &amp; Education</a></li>
+          <li><a href="index.html#industries">Startups &amp; Brands</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+916354653007">+91 63546 53007</a></li>
+          <li><a href="mailto:hello@webartdigital.com">hello@webartdigital.com</a></li>
+          <li><a href="contact.html">Mon–Sat, 10:00–19:00</a></li>
+          <li><a href="contact.html">Gujarat, India</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="f-addr">Gujarat, India &nbsp;•&nbsp; +91 63546 53007 &nbsp;•&nbsp; hello@webartdigital.com</div>
+
+    <div class="f-social">
+      <a href="contact.html" aria-label="YouTube">
+        <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+      </a>
+      <a href="contact.html" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zm9.8 1.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+      </a>
+      <a href="contact.html" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4V9z"/></svg>
+      </a>
+      <a href="mailto:hello@webartdigital.com" aria-label="Email">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 4v10h16V8l-8 5-8-5zm8 3 8-5H4l8 5z"/></svg>
+      </a>
+    </div>
+
+    <div class="f-legal">
+      <a href="index.html#faq">Terms</a>
+      <a href="index.html#faq">Privacy Policy</a>
+      <a href="index.html#faq">Disclaimer</a>
+      <a href="contact.html">Refund Policy</a>
+    </div>
+
+    <div class="copy">© <span id="yr"></span> webart_digital. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="float">
+  <a class="wa" href="https://wa.me/916354653007" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+  <a class="ph" href="tel:+916354653007" aria-label="Call">📞</a>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
+
+  const nlForm = document.getElementById('newsletterForm');
+  const nlMsg = document.getElementById('newsletterMsg');
+  if (nlForm && nlMsg) {
+    nlForm.addEventListener('submit', e => {
+      e.preventDefault();
+      nlMsg.style.display = 'block';
+      nlForm.reset();
+    });
+  }
+
+  (function () {
+    const STORAGE_KEY = 'webart_digital_custom_projects';
+    const DEFAULT_PROJECTS = [
+      {
+        title: 'Corporate Website & Lead System',
+        category: 'Websites',
+        client: 'Real Estate & Consulting',
+        metric: '0.9s Load Time',
+        desc: 'Responsive multi-page website built with conversion-focused service sections, WhatsApp integration, and GA4 enquiry tracking.',
+        url: 'index.html#contact'
+      },
+      {
+        title: 'D2C Online Storefront Redesign',
+        category: 'E-Commerce',
+        client: 'Fashion & Apparel',
+        metric: '+62% Checkout Rate',
+        desc: 'Mobile-first e-commerce store with streamlined product filters, fast checkout flow, and automated cart tracking.',
+        url: 'index.html#contact'
+      },
+      {
+        title: 'Local SEO & Google Maps Ranking',
+        category: 'SEO & Growth',
+        client: 'Healthcare Clinic',
+        metric: 'Top 3 Local Pack',
+        desc: 'Technical site fixes, local landing pages, schema markup, and Google Business optimization to drive patient bookings.',
+        url: 'index.html#contact'
+      },
+      {
+        title: 'Google & Meta Lead Funnel',
+        category: 'Performance Ads',
+        client: 'Education & Coaching',
+        metric: '3.8x Lead ROAS',
+        desc: 'Targeted Search and Instagram ad campaigns paired with dedicated landing pages and weekly creative testing.',
+        url: 'index.html#contact'
+      },
+      {
+        title: 'Brand Identity & Reels Launch',
+        category: 'Branding & Video',
+        client: 'Hospitality & Dining',
+        metric: '2.4x Reach Growth',
+        desc: 'Complete visual refresh, menu creatives, and high-retention short video reels tailored for local discovery.',
+        url: 'index.html#contact'
+      }
+    ];
+
+    const CATEGORIES = ['All', 'Websites', 'E-Commerce', 'SEO & Growth', 'Performance Ads', 'Branding & Video'];
+    let activeCat = 'All';
+
+    function loadCustomProjects() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveCustomProjects(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function renderFilters() {
+      const el = document.getElementById('projFilters');
+      el.innerHTML = CATEGORIES.map(cat =>
+        `<button type="button" class="proj-filter${cat === activeCat ? ' active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+      ).join('');
+      el.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          renderFilters();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const custom = loadCustomProjects().map((p, idx) => ({ ...p, customIndex: idx }));
+      const all = [...custom, ...DEFAULT_PROJECTS];
+      const filtered = activeCat === 'All' ? all : all.filter(p => p.category === activeCat);
+      const grid = document.getElementById('projGrid');
+
+      grid.innerHTML = filtered.map(p => {
+        const safeUrl = p.url && /^https?:\/\//i.test(p.url) ? p.url : 'index.html#contact';
+        const isExternal = /^https?:\/\//i.test(safeUrl);
+        return `
+          <article class="proj-card">
+            <div class="proj-thumb">
+              <div class="proj-thumb-top">
+                <span class="proj-cat">${escapeHtml(p.category)}</span>
+                <span class="proj-metric">${escapeHtml(p.metric)}</span>
+              </div>
+              <div class="proj-thumb-title">${escapeHtml(p.title)}</div>
+            </div>
+            <div class="proj-body">
+              <div class="proj-client">${escapeHtml(p.client)}</div>
+              <p>${escapeHtml(p.desc)}</p>
+              <div class="proj-foot">
+                <a href="${escapeHtml(safeUrl)}"${isExternal ? ' target="_blank" rel="noopener"' : ''}>${isExternal ? 'Visit Project ↗' : 'Request Similar Project →'}</a>
+                ${typeof p.customIndex === 'number' ? `<button type="button" class="proj-del" data-del="${p.customIndex}">Remove</button>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.proj-del').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const items = loadCustomProjects();
+          items.splice(Number(btn.dataset.del), 1);
+          saveCustomProjects(items);
+          renderGrid();
+        });
+      });
+    }
+
+    const panel = document.getElementById('addProjPanel');
+    const toggleBtn = document.getElementById('toggleAddProj');
+    const cancelBtn = document.getElementById('cancelAddProj');
+    const addForm = document.getElementById('addProjForm');
+
+    toggleBtn.addEventListener('click', () => panel.classList.toggle('open'));
+    cancelBtn.addEventListener('click', () => panel.classList.remove('open'));
+
+    addForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const items = loadCustomProjects();
+      items.unshift({
+        title: document.getElementById('projTitle').value.trim(),
+        category: document.getElementById('projCat').value,
+        client: document.getElementById('projClient').value.trim(),
+        metric: document.getElementById('projMetric').value.trim(),
+        url: document.getElementById('projUrl').value.trim(),
+        desc: document.getElementById('projDesc').value.trim()
+      });
+      saveCustomProjects(items);
+      addForm.reset();
+      panel.classList.remove('open');
+      activeCat = 'All';
+      renderFilters();
+      renderGrid();
+    });
+
+    renderFilters();
+    renderGrid();
+  })();
+</script>
+<script src="nav.js"></script>
+</body>
+</html>
