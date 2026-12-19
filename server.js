@@ -1,4 +1,4 @@
-const http = require("node:http");
+﻿const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -75,5 +75,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`webart_digital dev server running at http://${HOST}:${PORT}`);
+  console.log(`folkmedia dev server running at http://${HOST}:${PORT}`);
 });

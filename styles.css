@@ -29,7 +29,7 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:12px}
 header{position:sticky;top:0;background:rgba(248,248,244,.95);backdrop-filter:blur(8px);box-shadow:0 1px 8px rgba(18,64,45,.08);border-bottom:1px solid var(--border);z-index:50}
 .nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
 .logo{display:flex;align-items:center;flex-shrink:0}
-.logo img{height:48px;width:auto}
+.logo img{height:56px;width:auto}
 .menu{display:flex;gap:26px;align-items:center}
 .menu a{white-space:nowrap}
 .menu a:not(.btn):hover{color:var(--brand)}
@@ -60,7 +60,7 @@ header{position:sticky;top:0;background:rgba(248,248,244,.95);backdrop-filter:bl
   .mega-box{padding:20px 18px}
   .mega-grid,.mega-grid.is-4{grid-template-columns:1fr}
 }
-@media(max-width:480px){.logo img{height:40px}}
+@media(max-width:480px){.logo img{height:46px}}
 
 /* hero */
 .hero{background:linear-gradient(135deg,var(--soft),var(--bg));padding:88px 0 72px}
