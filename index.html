@@ -7,9 +7,16 @@
 <link rel="icon" href="logo.png" type="image/png">
 <meta name="description" content="folkmedia builds responsive websites and drives online growth with SEO, Google & Meta ads, social media, video, and analytics.">
 <meta name="theme-color" content="#1B5E43">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
 <header>
   <div class="wrap nav">
@@ -32,9 +39,15 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
+      <div class="hero-meta">
+        <span class="mono-tag hero-live"><span class="pulse-dot" aria-hidden="true"></span>Digital &amp; Creative Agency</span>
+        <span class="mono-tag">Gujarat, India • IST</span>
+        <span class="mono-tag">Strategy-First Execution</span>
+      </div>
+
       <div>
-        <h1>Ready to grow your business?</h1>
-        <p class="hero-tagline">folkmedia – Your Vision, Our Creation!</p>
+        <h1><span id="typeHeadline">Ready to grow your business?</span><span class="type-caret" aria-hidden="true"></span></h1>
+        <p class="hero-tagline">folkmedia – Your Vision, Our <span class="serif-em">Creation.</span></p>
         <p>Looking for a modern, results-driven online presence for your business? folkmedia is a full-service web development and digital marketing agency helping brands turn visitors into enquiries and customers. We build fast, responsive, high-performing websites, improve search visibility with SEO, run targeted Google &amp; Meta ad campaigns, and craft engaging social media and video content tailored to your business goals.</p>
         <div class="cta">
           <a href="#contact" class="btn">Get a free quote</a>
@@ -42,6 +55,7 @@
         </div>
         <div class="ticks"><span>Free written quote</span><span>No upfront billing</span><span>Clients across India</span></div>
       </div>
+
       <div class="hero-card">
         <h3>Why clients choose us</h3>
         <p class="card-sub">End-to-end website creation, targeted marketing, and measurable lead generation under one team.</p>
@@ -100,20 +114,90 @@
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section id="services">
+  <!-- MANIFESTO -->
+  <section class="manifesto" id="manifesto">
+    <div class="wrap manifesto-single">
+      <span class="mono-tag">01 — Our Philosophy</span>
+      <h2 class="manifesto-head">Strategy over <span class="serif-em">noise.</span></h2>
+      <p class="manifesto-copy" id="manifestoCopy">
+        <span class="word">Most</span> <span class="word">businesses</span> <span class="word">don’t</span> <span class="word">need</span> <span class="word">random</span> <span class="word">posts</span> <span class="word">or</span> <span class="word">cluttered</span> <span class="word">templates.</span>
+        <span class="word">They</span> <span class="word">need</span> <span class="word accent">clarity,</span> <span class="word">fast</span> <span class="word">responsive</span> <span class="word">websites,</span>
+        <span class="word">scroll-stopping</span> <span class="word accent">craft,</span> <span class="word">and</span> <span class="word">marketing</span> <span class="word">built</span> <span class="word">as</span> <span class="word">one</span>
+        <span class="word">connected</span> <span class="word">system</span> <span class="word">that</span> <span class="word">turns</span> <span class="word">attention</span> <span class="word">into</span> <span class="word accent">measurable leads.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- SERVICES ORBIT SHOWCASE -->
+  <section class="orbit-services" id="services">
     <div class="wrap">
-      <h2>What we do</h2>
-      <p class="lead">Choose a single service for a focused project, or combine web development, SEO, and paid ads on a monthly growth plan tailored to your business.</p>
-      <div class="grid">
-        <div class="card"><div class="ico">🔍</div><h3>SEO</h3><p>Technical audits, keyword optimization, local Google Business setup, and authority link building so customers searching for your services find you first.</p></div>
-        <div class="card"><div class="ico">📱</div><h3>Social Media</h3><p>Monthly content calendars, creative posts, community replies, and consistent brand building across Instagram, Facebook, and LinkedIn.</p></div>
-        <div class="card"><div class="ico">🎯</div><h3>Performance Ads</h3><p>ROI-focused Google Search and Meta ad campaigns with conversion tracking, audience targeting, and weekly optimization for qualified leads.</p></div>
-        <div class="card"><div class="ico">🎬</div><h3>Video &amp; Reels</h3><p>High-retention short reels, product explainers, and promotional video ads handled end-to-end from scripting and editing to final delivery.</p></div>
-        <div class="card"><div class="ico">🎨</div><h3>Graphic Design</h3><p>Cohesive brand identities, logos, social media creatives, brochures, and packaging designed to give your business a polished visual presence.</p></div>
-        <div class="card"><div class="ico">💻</div><h3>Websites</h3><p>Custom business websites, high-converting landing pages, and fast-loading online stores engineered for mobile speed and customer enquiries.</p></div>
-        <div class="card"><div class="ico">✍️</div><h3>Content</h3><p>Persuasive website copy, SEO blog articles, and social captions written clearly to communicate your value and convert readers into buyers.</p></div>
-        <div class="card"><div class="ico">📊</div><h3>Analytics</h3><p>GA4, Meta Pixel, and Tag Manager setup with transparent monthly reports focused on real leads, calls, and enquiries—not just clicks.</p></div>
+      <div class="orbit-head reveal-up">
+        <span class="mono-tag">02 — Capabilities</span>
+        <h2>Everything your brand<br>needs to <span class="orbit-lead">lead.</span></h2>
+      </div>
+
+      <div class="orbit-stage" id="orbitStage">
+        <canvas class="orbit-canvas" id="logoMatrixCanvas" width="360" height="300" aria-label="folkmedia dot-matrix logo"></canvas>
+        <div class="orbit-list" id="orbitList" role="tablist" aria-label="Services orbiting folkmedia logo">
+          <button type="button" class="orbit-item is-solid" style="--x:16%;--y:16%" data-svc="seo"><span class="onum">01</span><span>SEO</span></button>
+          <button type="button" class="orbit-item is-outline" style="--x:17%;--y:42%" data-svc="video"><span class="onum">02</span><span>VIDEO &amp; REELS</span></button>
+          <button type="button" class="orbit-item is-solid" style="--x:12%;--y:66%" data-svc="web"><span class="onum">03</span><span>WEBSITES</span></button>
+          <button type="button" class="orbit-item is-outline" style="--x:24%;--y:88%" data-svc="ads"><span class="onum">04</span><span>PERFORMANCE</span></button>
+          <button type="button" class="orbit-item is-solid" style="--x:50%;--y:93%" data-svc="social"><span class="onum">05</span><span>SOCIAL MEDIA</span></button>
+          <button type="button" class="orbit-item is-outline" style="--x:82%;--y:16%" data-svc="design"><span class="onum">06</span><span>GRAPHIC DESIGN</span></button>
+          <button type="button" class="orbit-item is-solid" style="--x:85%;--y:40%" data-svc="branding"><span class="onum">07</span><span>BRANDING</span></button>
+          <button type="button" class="orbit-item is-outline" style="--x:88%;--y:64%" data-svc="uiux"><span class="onum">08</span><span>UI / UX</span></button>
+          <button type="button" class="orbit-item is-solid" style="--x:77%;--y:86%" data-svc="content"><span class="onum">09</span><span>CONTENT</span></button>
+          <button type="button" class="orbit-item is-outline" style="--x:49%;--y:8%" data-svc="analytics"><span class="onum">10</span><span>ANALYTICS</span></button>
+        </div>
+      </div>
+
+      <div class="orbit-detail" id="orbitDetail" aria-live="polite">
+        <span class="orbit-mark">FM</span>
+        <h3 id="orbitTitle">Explore Our Services</h3>
+        <div class="orbit-bar" aria-hidden="true"></div>
+        <p id="orbitDesc">Hover or tap any discipline orbiting the folkmedia mark to inspect deliverables and how we execute.</p>
+        <a href="#contact" class="btn orbit-cta" id="orbitCta">Get a free quote →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK SHOWCASE -->
+  <section class="work-band" id="work">
+    <div class="wrap">
+      <div class="work-head">
+        <div>
+          <span class="mono-tag">03 — Selected Craft</span>
+          <h2>The work your brand <span class="serif-em">needs.</span></h2>
+          <p class="lead">Conversion-focused websites, search systems, performance funnels, and creative production.</p>
+        </div>
+        <a href="projects.html" class="btn">View all 25+ projects →</a>
+      </div>
+      <div class="work-rail">
+        <a href="projects.html" class="work-tile work-tile-clean reveal-up">
+          <span class="work-badge">Web Systems</span>
+          <h3>Conversion Web Design</h3>
+          <p>Fast-loading desktop and mobile landing experiences built for enquiries.</p>
+          <span class="step-more">Explore projects →</span>
+        </a>
+        <a href="projects.html" class="work-tile work-tile-clean reveal-up">
+          <span class="work-badge">Search &amp; Local</span>
+          <h3>SEO &amp; Google Maps</h3>
+          <p>Technical fixes and local ranking systems that capture high-intent searches.</p>
+          <span class="step-more">Explore projects →</span>
+        </a>
+        <a href="projects.html" class="work-tile work-tile-clean reveal-up">
+          <span class="work-badge">Paid Growth</span>
+          <h3>Google &amp; Meta Ads</h3>
+          <p>Tracked ad funnels built for qualified leads and measurable return on spend.</p>
+          <span class="step-more">Explore projects →</span>
+        </a>
+        <a href="projects.html" class="work-tile work-tile-clean reveal-up">
+          <span class="work-badge">Brand System</span>
+          <h3>Creative &amp; Reels</h3>
+          <p>Consistent visual language across websites, graphics, and short-form video.</p>
+          <span class="step-more">Explore projects →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -142,6 +226,21 @@
         <span class="chip">E-commerce</span><span class="chip">Fashion</span><span class="chip">Healthcare</span>
         <span class="chip">Education</span><span class="chip">Real estate</span><span class="chip">Restaurants</span>
         <span class="chip">Travel</span><span class="chip">Startups</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews-band" id="reviews">
+    <div class="reviews-watermark" aria-hidden="true">REVIEWS</div>
+    <div class="wrap reviews-box reveal-up">
+      <span class="mono-tag">04 — Client Proof</span>
+      <blockquote class="review-quote" id="reviewQuote"></blockquote>
+      <div class="review-author" id="reviewAuthor"></div>
+      <div class="review-controls">
+        <button type="button" class="review-btn" id="reviewPrev" aria-label="Previous review">←</button>
+        <div class="review-dots" id="reviewDots"></div>
+        <button type="button" class="review-btn" id="reviewNext" aria-label="Next review">→</button>
       </div>
     </div>
   </section>
@@ -384,5 +483,6 @@
   })();
 </script>
 <script src="nav.js"></script>
+<script src="effects.js"></script>
 </body>
 </html>
