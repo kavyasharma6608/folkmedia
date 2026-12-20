@@ -347,7 +347,7 @@ footer{background:#060907;color:#9AA7A0;padding:64px 0 36px;font-size:.9rem}
 .orbit-lead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#10B981;border-radius:999px}
 
 .orbit-stage{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center;margin-top:16px}
-.orbit-canvas{display:block;width:360px;height:300px;max-width:100%;position:relative;z-index:1;pointer-events:auto}
+.orbit-canvas{display:block;width:440px;height:360px;max-width:100%;position:relative;z-index:1;pointer-events:auto}
 .orbit-list{position:absolute;inset:0;z-index:3;pointer-events:none}
 .orbit-item{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);background:none;border:0;padding:8px 10px;cursor:pointer;pointer-events:auto;display:inline-flex;align-items:baseline;gap:7px;font-family:inherit;font-weight:900;font-size:clamp(1.05rem,1.85vw,1.65rem);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;transition:transform .22s ease,color .22s ease,text-shadow .22s ease,-webkit-text-stroke-color .22s ease}
 .orbit-item .onum{font-family:"JetBrains Mono",monospace;font-size:.66rem;font-weight:700;color:#10B981;letter-spacing:.04em}
