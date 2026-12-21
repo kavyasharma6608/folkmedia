@@ -31,6 +31,7 @@
           items: [
             { ico: 'search', label: 'SEO & Search Optimization', href: 'index.html#services' },
             { ico: 'map', label: 'Local SEO & Google Maps', href: 'index.html#services' },
+            { ico: 'award', label: 'Digital PR & Media', href: 'pr.html' },
             { ico: 'spark', label: 'AI Search Optimization', href: 'index.html#services' }
           ]
         },

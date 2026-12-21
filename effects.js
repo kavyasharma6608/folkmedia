@@ -174,16 +174,22 @@
         title: '07 — Brand Identity',
         desc: 'Distinctive logos, typography systems, color guidelines, and brand voice that make your business instantly memorable.'
       },
+      pr: {
+        title: '08 — PR & Media Authority',
+        desc: 'Press releases to high-tier placement — the narrative that turns your business into an industry authority.',
+        href: 'pr.html',
+        cta: 'Explore this service →'
+      },
       uiux: {
-        title: '08 — UI / UX Architecture',
+        title: '09 — UI / UX Architecture',
         desc: 'Clean user flows, wireframes, and interactive interface systems designed to reduce friction and turn visitors into leads.'
       },
       content: {
-        title: '09 — Copy & Content',
+        title: '10 — Copy & Content',
         desc: 'Persuasive website copy, SEO articles, and ad hooks written clearly to communicate value and convert readers into buyers.'
       },
       analytics: {
-        title: '10 — GA4 & Conversion Analytics',
+        title: '11 — GA4 & Conversion Analytics',
         desc: 'Google Analytics 4, Tag Manager, and Meta Pixel setup with transparent reporting focused on calls, WhatsApp clicks, and real enquiries.'
       }
     };
@@ -196,7 +202,10 @@
         orbitItems.forEach(b => b.classList.toggle('is-active', b === item));
         titleEl.textContent = info.title;
         descEl.textContent = info.desc;
-        if (ctaEl) ctaEl.textContent = 'Discuss ' + item.querySelector('span:last-child').textContent + ' →';
+        if (ctaEl) {
+          ctaEl.href = info.href || '#contact';
+          ctaEl.textContent = info.cta || ('Discuss ' + item.querySelector('span:last-child').textContent + ' →');
+        }
       }
       item.addEventListener('mouseenter', () => { orbitPaused = true; activate(); });
       item.addEventListener('mouseleave', () => { orbitPaused = false; });
