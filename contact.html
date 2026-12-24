@@ -37,7 +37,9 @@
           <p>Fill out the fields below. Our team reviews all applications promptly.</p>
         </div>
 
-        <form class="app-form" id="applicationForm">
+        <form class="app-form" id="applicationForm" action="https://formspree.io/f/xpproeeg" method="POST">
+          <input type="hidden" name="_subject" value="New Application — folkmedia">
+          <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off">
           <div class="app-grid">
             <div class="app-field">
               <label for="appName">Full Name</label>
@@ -239,7 +241,7 @@
     }
     setChallenge();
 
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       if (Number(answerEl.value.trim()) !== expected) {
         statusEl.className = 'app-status err';
@@ -247,10 +249,32 @@
         answerEl.focus();
         return;
       }
-      statusEl.className = 'app-status ok';
-      statusEl.textContent = 'Application submitted! Thank you — our folkmedia team will review it promptly.';
-      form.reset();
-      setChallenge();
+      const btn = form.querySelector('button[type="submit"]');
+      const btnLabel = btn ? btn.querySelector('span') : null;
+      const origText = btnLabel ? btnLabel.textContent : '';
+      if (btn) btn.disabled = true;
+      if (btnLabel) btnLabel.textContent = 'Sending...';
+      statusEl.className = 'app-status';
+      statusEl.textContent = '';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+        if (!res.ok) throw new Error('Submission failed');
+        statusEl.className = 'app-status ok';
+        statusEl.textContent = 'Application submitted! Thank you — our folkmedia team will review it promptly.';
+        form.reset();
+        setChallenge();
+      } catch (_) {
+        statusEl.className = 'app-status err';
+        statusEl.textContent = 'Could not send right now. Please try again or email hello@folkmedia.in.';
+      } finally {
+        if (btn) btn.disabled = false;
+        if (btnLabel) btnLabel.textContent = origText;
+      }
     });
   })();
 </script>

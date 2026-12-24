@@ -273,8 +273,7 @@
         </ul>
       </div>
 
-      <!-- Replace YOUR_FORM_ID with your Formspree (formspree.io) form ID so enquiries reach your email -->
-      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <form id="quoteForm" action="https://formspree.io/f/xpproeeg" method="POST">
         <div><label>Your name<input name="name" required></label></div>
         <div><label>Email<input type="email" name="email" required></label></div>
         <div><label>Phone / WhatsApp<input name="phone"></label></div>
@@ -285,8 +284,10 @@
             <option>Website</option><option>Content</option><option>Digital PR</option>
           </select></label></div>
         <div><label>What do you need?<textarea name="message" rows="4"></textarea></label></div>
+        <input type="hidden" name="_subject" value="New Quote Request — folkmedia">
         <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off">
         <button class="btn" type="submit">Send my request</button>
+        <p class="app-status" id="quoteStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>

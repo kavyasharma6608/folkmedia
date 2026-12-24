@@ -218,4 +218,40 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeMenu();
   });
+
+  const quoteForm = document.getElementById('quoteForm');
+  const quoteStatus = document.getElementById('quoteStatus');
+  if (quoteForm && quoteStatus) {
+    quoteForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = quoteForm.querySelector('button[type="submit"]');
+      const origText = btn ? btn.textContent : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+      }
+      quoteStatus.className = 'app-status';
+      quoteStatus.textContent = '';
+
+      try {
+        const res = await fetch(quoteForm.action, {
+          method: 'POST',
+          body: new FormData(quoteForm),
+          headers: { Accept: 'application/json' }
+        });
+        if (!res.ok) throw new Error('Submission failed');
+        quoteStatus.className = 'app-status ok';
+        quoteStatus.textContent = 'Thank you! Your quote request has been sent — we will reply shortly.';
+        quoteForm.reset();
+      } catch (_) {
+        quoteStatus.className = 'app-status err';
+        quoteStatus.textContent = 'Could not send right now. Please try again or WhatsApp us at +91 63546 53007.';
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+    });
+  }
 })();
