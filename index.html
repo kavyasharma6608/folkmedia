@@ -236,12 +236,64 @@
     <div class="reviews-watermark" aria-hidden="true">REVIEWS</div>
     <div class="wrap reviews-box reveal-up">
       <span class="mono-tag">04 — Client Proof</span>
+      <div class="review-stars" id="reviewStars" aria-label="5 out of 5 stars">★★★★★</div>
       <blockquote class="review-quote" id="reviewQuote"></blockquote>
       <div class="review-author" id="reviewAuthor"></div>
       <div class="review-controls">
         <button type="button" class="review-btn" id="reviewPrev" aria-label="Previous review">←</button>
         <div class="review-dots" id="reviewDots"></div>
         <button type="button" class="review-btn" id="reviewNext" aria-label="Next review">→</button>
+      </div>
+      <div class="review-actions">
+        <button type="button" class="btn ghost review-toggle-btn" id="toggleReviewForm">+ Add Client Review</button>
+        <button type="button" class="review-del-btn" id="deleteCustomReview" hidden>Remove added review</button>
+      </div>
+
+      <div class="review-add-panel" id="reviewAddPanel" aria-hidden="true">
+        <div class="review-panel-head">
+          <h3>Share a Client Review</h3>
+          <button type="button" class="review-close-btn" id="closeReviewForm" aria-label="Close review form">✕</button>
+        </div>
+        <form class="review-form" id="reviewForm" action="https://formspree.io/f/xoewyjdo" method="POST">
+          <input type="hidden" name="_subject" value="New Client Review — folkmedia">
+          <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off">
+          <div class="review-form-row">
+            <div>
+              <label for="revAuthorInput">Client Name &amp; Business / Role</label>
+              <input id="revAuthorInput" name="author" type="text" placeholder="e.g. Karan Mehta — Retail Founder" required>
+            </div>
+            <div>
+              <label for="revServiceInput">Service Used</label>
+              <select id="revServiceInput" name="service">
+                <option value="Website & SEO">Website &amp; SEO</option>
+                <option value="Performance Ads">Performance Ads</option>
+                <option value="Social Media & Reels">Social Media &amp; Reels</option>
+                <option value="Branding & Graphic Design">Branding &amp; Graphic Design</option>
+                <option value="Digital PR">Digital PR</option>
+                <option value="Full-Service Growth">Full-Service Growth</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label>Rating</label>
+            <div class="review-star-picker" id="reviewStarPicker" role="radiogroup" aria-label="Select rating">
+              <button type="button" class="star-pick active" data-val="1" aria-label="1 star">★</button>
+              <button type="button" class="star-pick active" data-val="2" aria-label="2 stars">★</button>
+              <button type="button" class="star-pick active" data-val="3" aria-label="3 stars">★</button>
+              <button type="button" class="star-pick active" data-val="4" aria-label="4 stars">★</button>
+              <button type="button" class="star-pick active" data-val="5" aria-label="5 stars">★</button>
+            </div>
+            <input type="hidden" id="revRatingInput" name="rating" value="5">
+          </div>
+          <div>
+            <label for="revQuoteInput">Client Review</label>
+            <textarea id="revQuoteInput" name="quote" rows="3" placeholder="Write what folkmedia helped achieve for your business..." required></textarea>
+          </div>
+          <div class="review-form-foot">
+            <button type="submit" class="btn">Publish Review</button>
+            <span class="app-status" id="reviewFormStatus" role="status" aria-live="polite"></span>
+          </div>
+        </form>
       </div>
     </div>
   </section>

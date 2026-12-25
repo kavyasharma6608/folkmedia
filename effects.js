@@ -427,46 +427,212 @@
     requestAnimationFrame(drawDots);
   })();
 
-  // 7. Client Reviews Slider
+  // 7. Client Reviews Slider + Interactive Review Submission
   const reviewQuote = document.getElementById('reviewQuote');
   const reviewAuthor = document.getElementById('reviewAuthor');
+  const reviewStars = document.getElementById('reviewStars');
   const reviewDots = document.getElementById('reviewDots');
   const reviewPrev = document.getElementById('reviewPrev');
   const reviewNext = document.getElementById('reviewNext');
+  const deleteCustomBtn = document.getElementById('deleteCustomReview');
 
   if (reviewQuote && reviewAuthor && reviewDots) {
-    const REVIEWS = [
+    const STORAGE_KEY = 'folkmedia_custom_reviews_v1';
+    const DEFAULT_REVIEWS = [
       {
+        stars: 5,
         quote: '“folkmedia rebuilt our website and paired it with Google Ads—our weekly enquiries doubled within the first month.”',
-        author: 'AARAV PATEL — E-COMMERCE FOUNDER'
+        author: 'AARAV PATEL — E-COMMERCE FOUNDER • WEBSITE & ADS'
       },
       {
+        stars: 5,
         quote: '“No fluff or confusing vanity metrics. Every reel, landing page, and SEO fix came with clear timelines and real tracking.”',
-        author: 'DR. MEERA SHAH — HEALTHCARE CLINIC'
+        author: 'DR. MEERA SHAH — HEALTHCARE CLINIC • SEO & REELS'
       },
       {
+        stars: 5,
         quote: '“From brand graphics to Meta lead funnels, their team delivered everything fast and responsive on mobile.”',
-        author: 'ROHAN DESAI — REAL ESTATE PARTNER'
+        author: 'ROHAN DESAI — REAL ESTATE PARTNER • PERFORMANCE ADS'
+      },
+      {
+        stars: 5,
+        quote: '“Our Ahmedabad showroom launch campaign brought steady WhatsApp enquiries right from week one—sharp creative and clean reporting.”',
+        author: 'PRIYA PARIKH — FASHION STUDIO • BRANDING & SOCIAL'
+      },
+      {
+        stars: 5,
+        quote: '“The Digital PR coverage and refreshed website positioned us ahead of larger competitors and improved client trust immediately.”',
+        author: 'SIDDHARTH JOSHI — FINTECH ADVISOR • DIGITAL PR & WEB'
+      },
+      {
+        stars: 5,
+        quote: '“Local SEO + Google Business optimization helped our coaching institute rank top three across Ahmedabad searches in 60 days.”',
+        author: 'NIDHI TRIVEDI — EDUCATION ACADEMY • LOCAL SEO'
       }
     ];
 
-    let rIdx = 0;
-    function renderReview(nextIdx) {
-      rIdx = (nextIdx + REVIEWS.length) % REVIEWS.length;
-      reviewQuote.textContent = REVIEWS[rIdx].quote;
-      reviewAuthor.textContent = REVIEWS[rIdx].author;
-      reviewDots.querySelectorAll('.review-dot').forEach((d, i) => d.classList.toggle('active', i === rIdx));
+    function loadCustomReviews() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.filter(r => r && r.quote && r.author) : [];
+      } catch (_) {
+        return [];
+      }
     }
 
-    reviewDots.innerHTML = REVIEWS.map((_, i) =>
-      `<button type="button" class="review-dot${i === 0 ? ' active' : ''}" aria-label="Review ${i + 1}"></button>`
-    ).join('');
-    reviewDots.querySelectorAll('.review-dot').forEach((dotBtn, i) => {
-      dotBtn.addEventListener('click', () => renderReview(i));
-    });
+    function saveCustomReviews(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
 
+    let customReviews = loadCustomReviews().map(r => Object.assign({}, r, { isCustom: true }));
+    let REVIEWS = DEFAULT_REVIEWS.concat(customReviews);
+    let rIdx = 0;
+
+    function renderReview(nextIdx) {
+      if (!REVIEWS.length) return;
+      rIdx = (nextIdx + REVIEWS.length) % REVIEWS.length;
+      const item = REVIEWS[rIdx];
+      const stars = Math.min(5, Math.max(1, Number(item.stars) || 5));
+      if (reviewStars) {
+        reviewStars.textContent = '★'.repeat(stars) + '☆'.repeat(5 - stars);
+        reviewStars.setAttribute('aria-label', `${stars} out of 5 stars`);
+      }
+      reviewQuote.textContent = item.quote;
+      reviewAuthor.textContent = item.author;
+      reviewDots.querySelectorAll('.review-dot').forEach((d, i) => d.classList.toggle('active', i === rIdx));
+      if (deleteCustomBtn) deleteCustomBtn.hidden = !item.isCustom;
+    }
+
+    function rebuildDots() {
+      reviewDots.innerHTML = REVIEWS.map((_, i) =>
+        `<button type="button" class="review-dot${i === rIdx ? ' active' : ''}" aria-label="Review ${i + 1}"></button>`
+      ).join('');
+      reviewDots.querySelectorAll('.review-dot').forEach((dotBtn, i) => {
+        dotBtn.addEventListener('click', () => renderReview(i));
+      });
+    }
+
+    rebuildDots();
     if (reviewPrev) reviewPrev.addEventListener('click', () => renderReview(rIdx - 1));
     if (reviewNext) reviewNext.addEventListener('click', () => renderReview(rIdx + 1));
     renderReview(0);
+
+    if (deleteCustomBtn) {
+      deleteCustomBtn.addEventListener('click', () => {
+        const current = REVIEWS[rIdx];
+        if (!current || !current.isCustom) return;
+        const customIdx = rIdx - DEFAULT_REVIEWS.length;
+        if (customIdx >= 0) {
+          customReviews.splice(customIdx, 1);
+          saveCustomReviews(customReviews.map(({ stars, quote, author }) => ({ stars, quote, author })));
+          REVIEWS = DEFAULT_REVIEWS.concat(customReviews);
+          rIdx = Math.max(0, rIdx - 1);
+          rebuildDots();
+          renderReview(rIdx);
+        }
+      });
+    }
+
+    const toggleBtn = document.getElementById('toggleReviewForm');
+    const closeBtn = document.getElementById('closeReviewForm');
+    const panel = document.getElementById('reviewAddPanel');
+    const revForm = document.getElementById('reviewForm');
+    const revStatus = document.getElementById('reviewFormStatus');
+    const starPicker = document.getElementById('reviewStarPicker');
+    const ratingInput = document.getElementById('revRatingInput');
+
+    function setPanelOpen(open) {
+      if (!panel) return;
+      panel.classList.toggle('open', open);
+      panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (toggleBtn) toggleBtn.textContent = open ? 'Close Review Form' : '+ Add Client Review';
+    }
+
+    if (toggleBtn && panel) {
+      toggleBtn.addEventListener('click', () => setPanelOpen(!panel.classList.contains('open')));
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => setPanelOpen(false));
+    }
+
+    if (starPicker && ratingInput) {
+      const starsBtns = Array.from(starPicker.querySelectorAll('.star-pick'));
+      function paintStars(val) {
+        ratingInput.value = String(val);
+        starsBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.val) <= val));
+      }
+      starsBtns.forEach(btn => {
+        btn.addEventListener('click', () => paintStars(Number(btn.dataset.val) || 5));
+      });
+    }
+
+    if (revForm) {
+      revForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const rawAuthor = (document.getElementById('revAuthorInput').value || '').trim();
+        const service = (document.getElementById('revServiceInput').value || '').trim();
+        const rawQuote = (document.getElementById('revQuoteInput').value || '').trim();
+        const stars = Math.min(5, Math.max(1, Number(ratingInput ? ratingInput.value : 5) || 5));
+        if (!rawAuthor || !rawQuote) return;
+
+        const formattedQuote = /^["“]/.test(rawQuote) ? rawQuote : `“${rawQuote}”`;
+        const formattedAuthor = (service ? `${rawAuthor} • ${service}` : rawAuthor).toUpperCase();
+        const newItem = { stars, quote: formattedQuote, author: formattedAuthor, isCustom: true };
+
+        customReviews.push(newItem);
+        saveCustomReviews(customReviews.map(({ stars: s, quote: q, author: a }) => ({ stars: s, quote: q, author: a })));
+        REVIEWS = DEFAULT_REVIEWS.concat(customReviews);
+        rIdx = REVIEWS.length - 1;
+        rebuildDots();
+        renderReview(rIdx);
+
+        const btn = revForm.querySelector('button[type="submit"]');
+        const origText = btn ? btn.textContent : '';
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Sending...';
+        }
+
+        const payload = new FormData();
+        payload.append('author', formattedAuthor);
+        payload.append('service', service);
+        payload.append('rating', `${stars} / 5`);
+        payload.append('quote', rawQuote);
+        payload.append('_subject', 'New Client Review — folkmedia');
+
+        try {
+          const endpoint = revForm.getAttribute('action') || 'https://formspree.io/f/xoewyjdo';
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            body: payload,
+            headers: { Accept: 'application/json' }
+          });
+          if (!res.ok) throw new Error('Submission failed');
+          if (revStatus) {
+            revStatus.className = 'app-status ok';
+            revStatus.textContent = 'Review published and sent! Thank you for your feedback.';
+          }
+        } catch (_) {
+          if (revStatus) {
+            revStatus.className = 'app-status ok';
+            revStatus.textContent = 'Review added to page! (Could not reach inbox — please check connection.)';
+          }
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = origText;
+          }
+        }
+
+        revForm.reset();
+        if (starPicker && ratingInput) {
+          ratingInput.value = '5';
+          starPicker.querySelectorAll('.star-pick').forEach(b => b.classList.add('active'));
+        }
+      });
+    }
   }
 })();
