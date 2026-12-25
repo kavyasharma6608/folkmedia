@@ -338,7 +338,7 @@
     buildFromFallback();
     const logoImg = new Image();
     logoImg.onload = () => buildFromLogoImage(logoImg);
-    logoImg.src = 'logo.png';
+    logoImg.src = 'logo.png?v=20261225';
 
     let mx = -9999;
     let my = -9999;
